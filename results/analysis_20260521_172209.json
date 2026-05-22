@@ -1,0 +1,29 @@
+{
+    "id": "analysis_20260521_172209",
+    "filename": "Yogesh_Chandra_Tripathi_PGT_AI.pdf",
+    "job_description": "Strong proficiency in Python for backend development, data processing, and AI/ML integration\nExperience with FastAPI (mandatory), Flask, or Django for API development\nBasic to intermediate understanding of Node.js for backend integration and collaboration\nBasic understanding of Flutter to support frontend integration of AI APIs\nFamiliarity with cURL for testing, debugging, and managing API requests and responses",
+    "analysis_result": {
+        "match_score": 0,
+        "hiring_recommendation": "Low Match - The job description data provided is invalid, making it impossible to perform an accurate comparison and assess the candidate's fit for this role.",
+        "summary": "",
+        "matching_skills": [],
+        "missing_skills": [],
+        "strengths": [
+            "Candidate possesses strong skills in Python, Machine Learning, AI Concepts, and Data Analytics.",
+            "Extensive experience as a trainer in relevant technologies (Python, Data Analytics, DBMS, AI fundamentals).",
+            "Experience with tools like Power BI, SQL, MongoDB, and Flask.",
+            "Practical project experience including interactive EDA web applications and sales analysis dashboards."
+        ],
+        "weaknesses": [
+            "The provided job description data is invalid and could not be processed, preventing any meaningful comparison or skill alignment assessment.",
+            "Without a valid job description, specific required skills, experience levels, and educational needs cannot be identified or matched."
+        ],
+        "ats_optimization_tips": [],
+        "ats_score": 0,
+        "skill_gap_analysis": [],
+        "career_objective": "",
+        "suggested_certifications": [],
+        "improvement_suggestions": []
+    },
+    "timestamp": "2026-05-21 17:22:09"
+}

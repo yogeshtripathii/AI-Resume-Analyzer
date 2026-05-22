@@ -1,0 +1,21 @@
+{
+    "id": "analysis_20260521_173123",
+    "filename": "Yogesh_Chandra_Tripathi_PGT_AI.pdf",
+    "job_description": "Strong proficiency in Python for backend development, data processing, and AI/ML integration\nExperience with FastAPI (mandatory), Flask, or Django for API development\nBasic to intermediate understanding of Node.js for backend integration and collaboration\nBasic understanding of Flutter to support frontend integration of AI APIs\nFamiliarity with cURL for testing, debugging, and managing API requests and responses\nSolid understanding of machine learning and deep learning concepts\nHands-on experience with frameworks such as TensorFlow, PyTorch, Keras, or scikit-learn\nExperience in NLP, neural networks, and modern AI architectures\nAbility to train, validate, optimize, and deploy ML/DL models",
+    "analysis_result": {
+        "match_score": 0,
+        "hiring_recommendation": "N/A",
+        "summary": "",
+        "matching_skills": [],
+        "missing_skills": [],
+        "strengths": [],
+        "weaknesses": [],
+        "ats_optimization_tips": [],
+        "ats_score": 0,
+        "skill_gap_analysis": [],
+        "career_objective": "",
+        "suggested_certifications": [],
+        "improvement_suggestions": []
+    },
+    "timestamp": "2026-05-21 17:31:23"
+}

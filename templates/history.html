@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis History - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Analysis History</h1>
+            <p>Review your previous resume analyses.</p>
+            <nav>
+                <a href="/">Analyze</a>
+                <a href="/history" class="active">History</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="history-section">
+                {% if analyses %}
+                    <div class="history-list">
+                        {% for item in analyses %}
+                            <div class="history-item">
+                                <div class="history-header">
+                                    <h3>{{ item.filename }}</h3>
+                                    <span class="date">{{ item.created_at }}</span>
+                                    <span class="score">{{ item.analysis_result.match_score }}%</span>
+                                </div>
+                                <div class="history-details">
+                                    <p><strong>Job Description:</strong> {{ item.job_description[:200] }}...</p>
+                                    <p><strong>Summary:</strong> {{ item.analysis_result.summary }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="no-history">No analysis history found. Start by analyzing a resume!</p>
+                {% endif %}
+            </section>
+        </main>
+    </div>
+</body>
+</html>

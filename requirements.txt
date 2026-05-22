@@ -1,0 +1,7 @@
+flask
+pdfplumber
+google-generativeai
+python-dotenv
+#flask-sqlalchemy
+flask-cors
+gunicorn

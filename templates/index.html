@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer & Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .roadmap-step {
+            background: var(--slate-50);
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            border-top: 4px solid var(--primary);
+        }
+        .roadmap-step h4 { color: var(--primary); margin-bottom: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="icon">🚀</span>
+                <h1>ResumeAI</h1>
+            </div>
+            <p>Full-Suite Resume Analysis & Job Matching Engine</p>
+            <nav class="main-nav">
+                <a href="/" class="nav-link active">Analyzer</a>
+                <a href="/history" class="nav-link">History</a>
+            </nav>
+        </header>
+
+        <main class="app-content">
+            <section class="card upload-card">
+                <form id="analysis-form">
+                    <div class="input-grid">
+                        <div class="file-upload-area">
+                            <label for="resume-upload" class="field-label">Upload Resume (PDF)</label>
+                            <div class="drop-zone" id="drop-zone">
+                                <input type="file" id="resume-upload" name="resume" accept=".pdf" required>
+                                <div class="drop-zone-content">
+                                    <span class="upload-icon">📄</span>
+                                    <p id="file-name-display">Drag & drop or click to upload</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-input-area">
+                            <label for="job-description" class="field-label">Job Description</label>
+                            <textarea id="job-description" name="job_description" placeholder="Paste the job requirements here..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="action-bar">
+                        <button type="submit" class="primary-btn" id="analyze-btn">
+                            <span class="btn-text">Run Full AI Analysis</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <div id="loading-overlay" class="hidden">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <h3>AI Orchestration in Progress</h3>
+                    <p>Running Matcher, ATS Audit, and Skill Gap Analysis...</p>
+                </div>
+            </div>
+
+            <div id="results-dashboard" class="hidden">
+                <div class="results-header">
+                    <h2>Analysis Dashboard</h2>
+                    <button class="secondary-btn" onclick="window.print()">Save Report</button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card score-card">
+                        <h3>Match Score</h3>
+                        <div class="score-container">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring__circle-bg" stroke="#e2e8f0" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                <circle class="progress-ring__circle" id="score-ring" stroke="#2563eb" stroke-width="8" stroke-dasharray="326.72" stroke-dashoffset="326.72" fill="transparent" r="52" cx="60" cy="60"/>
+                            </svg>
+                            <div class="score-text"><span id="match-score-val">0</span>%</div>
+                        </div>
+                        <p id="hiring-verdict" class="verdict-tag"></p>
+                    </div>
+
+                    <div class="card summary-card">
+                        <h3>Professional Branding</h3>
+                        <p id="analysis-summary" style="margin-bottom: 1rem;"></p>
+                        <h4 style="margin-top: 1rem; font-size: 0.8rem;">Career Objective</h4>
+                        <p id="career-objective" style="font-style: italic; color: var(--slate-600);"></p>
+                    </div>
+
+                    <div class="card full-width">
+                        <h3>Skills Alignment</h3>
+                        <div class="skills-grid">
+                            <div class="skill-group">
+                                <h4>Matching Technologies</h4>
+                                <div id="matching-skills-tags" class="tag-cloud green"></div>
+                            </div>
+                            <div class="skill-group">
+                                <h4>Missing Requirements</h4>
+                                <div id="missing-skills-tags" class="tag-cloud red"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Key Strengths</h3>
+                        <ul id="strengths-list" class="check-list"></ul>
+                    </div>
+                    <div class="card">
+                        <h3>Weaknesses</h3>
+                        <ul id="weaknesses-list" class="warning-list"></ul>
+                    </div>
+
+                    <div class="card full-width">
+                        <h3>ATS Audit & Keyword Optimization (Score: <span id="ats-score">0</span>%)</h3>
+                        <div id="ats-tips" class="tips-container"></div>
+                    </div>
+
+                    <div class="card full-width">
+                        <h3>Personalized Learning Roadmap</h3>
+                        <div id="roadmap-container" class="roadmap-grid"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer" style="text-align: center; margin-top: 3rem; padding-bottom: 2rem; color: var(--slate-400);">
+            <p>&copy; 2026 AI Resume Analyzer. Built with Gemini AI & MCP Agents.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
